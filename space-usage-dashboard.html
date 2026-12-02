@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>נוכחות במרחב | Sparkco</title>
+  <link rel="stylesheet" href="space-usage-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">SPACE ACTIVITY</div>
+      <h1>מה קרה במרחב?</h1>
+      <p>תמונה פשוטה של מי היה כאן, מתי, לכמה זמן ובאילו חדרים.</p>
+    </div>
+    <div class="top-actions">
+      <label class="upload-btn" for="csvFile">＋ העלאת CSV</label>
+      <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+      <button id="demoBtn" class="ghost">נתוני דוגמה</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="emptyState" class="empty-state">
+      <div class="drop-icon">↥</div>
+      <h2>העלו את קובץ הנוכחות של Sparkco</h2>
+      <p>הדשבורד מסדר את הנתונים אוטומטית לפי אנשים, זמנים וחדרים.</p>
+      <label class="upload-btn large" for="csvFile">בחירת CSV</label>
+      <small>הקובץ נשאר בדפדפן ואינו נשמר בשרת.</small>
+    </section>
+
+    <section id="mappingPanel" class="mapping-panel hidden">
+      <div>
+        <h2>רק לוודא שהבנו את הקובץ נכון</h2>
+        <p>בחרו אילו עמודות מייצגות את הפרטים הבאים.</p>
+      </div>
+      <div class="mapping-grid">
+        <label>שם<select id="mapName"></select></label>
+        <label>חדר<select id="mapRoom"></select></label>
+        <label>כניסה<select id="mapStart"></select></label>
+        <label>יציאה<select id="mapEnd"></select></label>
+      </div>
+      <button id="applyMapping" class="primary">הצגת הדשבורד</button>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="filters">
+        <div class="source"><span class="status-dot"></span><span id="sourceName">CSV נטען</span></div>
+        <div class="filter-controls">
+          <input id="searchPeople" type="search" placeholder="חיפוש אדם...">
+          <select id="roomFilter"><option value="">כל החדרים</option></select>
+          <select id="dayFilter"><option value="">כל הימים</option></select>
+        </div>
+      </div>
+
+      <section class="kpis">
+        <article><span>אנשים שונים</span><strong id="kpiPeople">0</strong><small>בפרק הזמן שנבחר</small></article>
+        <article><span>ביקורים</span><strong id="kpiVisits">0</strong><small>כניסות לחדרים</small></article>
+        <article><span>זמן במרחב</span><strong id="kpiTime">0</strong><small>מצטבר</small></article>
+        <article><span>שהייה ממוצעת</span><strong id="kpiAvg">0</strong><small>לאדם</small></article>
+      </section>
+
+      <section class="layout">
+        <article class="panel people-panel">
+          <div class="panel-head">
+            <div><small>PEOPLE</small><h2>מי היה כאן?</h2></div>
+            <span id="peopleCount" class="count">0</span>
+          </div>
+          <div id="peopleList" class="people-list"></div>
+        </article>
+
+        <div class="side-stack">
+          <article class="panel">
+            <div class="panel-head">
+              <div><small>TIME</small><h2>מתי היו כאן?</h2></div>
+            </div>
+            <div id="hourChart" class="hour-chart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div><small>ROOMS</small><h2>איפה היו?</h2></div>
+            </div>
+            <div id="roomsList" class="rooms-list"></div>
+          </article>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+<aside id="detailDrawer" class="drawer" aria-hidden="true">
+  <button id="closeDrawer" class="drawer-close">×</button>
+  <div id="drawerContent"></div>
+</aside>
+
+<script src="space-usage-dashboard.js"></script>
+</body>
+</html>
