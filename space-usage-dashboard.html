@@ -37,6 +37,7 @@
         <p>בחרו אילו עמודות מייצגות את הפרטים הבאים.</p>
       </div>
       <div class="mapping-grid">
+        <label>מרחב<select id="mapSpace"></select></label>
         <label>שם<select id="mapName"></select></label>
         <label>חדר<select id="mapRoom"></select></label>
         <label>כניסה<select id="mapStart"></select></label>
@@ -49,11 +50,14 @@
       <div class="filters">
         <div class="source"><span class="status-dot"></span><span id="sourceName">CSV נטען</span></div>
         <div class="filter-controls">
+          <select id="spaceFilter"><option value="">כל המרחבים</option></select>
           <input id="searchPeople" type="search" placeholder="חיפוש אדם...">
           <select id="roomFilter"><option value="">כל החדרים</option></select>
           <select id="dayFilter"><option value="">כל הימים</option></select>
         </div>
       </div>
+
+      <section id="spacesStrip" class="spaces-strip"></section>
 
       <section class="kpis">
         <article><span>אנשים שונים</span><strong id="kpiPeople">0</strong><small>בפרק הזמן שנבחר</small></article>
@@ -81,7 +85,7 @@
 
           <article class="panel">
             <div class="panel-head">
-              <div><small>ROOMS</small><h2>איפה היו?</h2></div>
+              <div><small>ROOMS</small><h2>באילו חדרים?</h2></div>
             </div>
             <div id="roomsList" class="rooms-list"></div>
           </article>
